@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Visions | Портфолио AI-художника</title>
+    <style>
+        /* --- 1. Основные настройки и переменные (Pastel Theme) --- */
+        :root {
+            --bg-color: #fdfcf5; /* Мягкий кремовый */
+            --text-color: #4a4a4a; /* Темно-серый для текста */
+            --accent-color: #b8c0ff; /* Пастельный лавандовый */
+            --secondary-color: #ffc8dd; /* Пастельный розовый */
+            --white: #ffffff;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Плавная прокрутка [cite: 10] */
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* --- 2. Навигация [cite: 10] --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(253, 252, 245, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* SVG Иконка (Адаптивная графика)  */
+        .logo svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--accent-color);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover svg {
+            transform: rotate(20deg);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- 3. Секции --- */
+        section {
+            padding: 80px 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-color), var(--secondary-color));
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        /* --- Главная (Hero) --- */
+        #home {
+            text-align: center;
+            background: linear-gradient(135deg, #fdfcf5 0%, #fff0f5 100%);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        #home h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        #home p {
+            font-size: 1.2rem;
+            color: #7a7a7a;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Обо мне [cite: 7] --- */
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        /* Оригинальное фото  */
+        .my-photo {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid var(--white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .my-photo:hover {
+            transform: scale(1.02);
+        }
+
+        .about-text {
+            max-width: 500px;
+            text-align: justify;
+        }
+
+        /* --- Портфолио (Сетка) --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- Контакты и Форма --- */
+        .contact-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        button {
+            padding: 15px;
+            background: var(--accent-color);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #a2abf0;
+        }
+
+        /* --- Футер --- */
+        footer {
+            background: var(--text-color);
+            color: var(--white);
+            padding: 40px 10%;
+            text-align: center;
+        }
+
+        .socials {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-icon {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            transition: background 0.3s;
+        }
+
+        .social-icon:hover {
+            background: var(--accent-color);
+        }
+
+        .contact-info a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        /* --- Анимации --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Адаптивность [cite: 9] --- */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            h1 { font-size: 2.5rem !important; }
+            .about-container { flex-direction: column; }
+            .gallery { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v12M6 12h12" stroke="white" stroke-width="2" />
+            </svg>
+            Neural Visions
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#about">Обо мне</a></li>
+            <li><a href="#portfolio">Портфолио</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <h1>Искусство Интеллекта</h1>
+        <p>Генеративная графика • Нейросети • Дизайн</p>
+    </section>
+
+    <section id="about">
+        <h2>Обо мне</h2>
+        <div class="about-container">
+            <img src="https://images.unsplash.com/photo-1766602752339-99602d5f64c8?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Портрет автора" class="my-photo">
+            
+            <div class="about-text">
+                <p>
+                    Привет! Я цифровой художник, исследующий границы между человеческим воображением и искусственным интеллектом. Мой путь начался с классического дизайна, но с появлением нейросетей я открыл для себя бесконечный мир генеративного искусства.
+                </p>
+                <br>
+                <p>
+                    Я специализируюсь на создании пастельных, сюрреалистичных пейзажей и портретов, которые вызывают чувство спокойствия и умиротворения. В своих работах я стремлюсь к визуальной чистоте и гармонии цвета. Используя передовые инструменты, такие как Midjourney и Stable Diffusion, я трансформирую словесные метафоры в визуальные образы. Каждая моя работа — это результат сотен итераций, тщательного отбора и ручной доработки в графических редакторах, чтобы достичь идеального баланса формы и содержания.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2>Мои работы</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="Абстракция 1">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&w=600&q=80" alt="Абстракция 2">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=600&q=80" alt="Абстракция 3">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1579783902614-a3fb39279c71?auto=format&fit=crop&w=600&q=80" alt="Абстракция 4">
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts">
+        <h2>Связаться со мной</h2>
+        <div class="contact-wrapper">
+            <form id="contactForm">
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="email" placeholder="Email" required>
+                <textarea rows="5" placeholder="Сообщение" required></textarea>
+                <button type="submit">Отправить сообщение</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="socials">
+            <a href="#" class="social-icon">VK</a> <a href="#" class="social-icon">Tg</a> </div>
+        <p class="contact-info">
+            <a href="tel:+79999999999">+7 (999) 999-99-99</a> | 
+            <a href="mailto:svaga3511@mail.ru">svaga3511@mail.ru</a>
+        </p>
+        <p style="margin-top: 15px; font-size: 0.8rem; opacity: 0.7;">
+            &copy; 2025 Neural Visions. Все права защищены.
+        </p>
+    </footer>
+
+    <script>
+        // Простая обработка формы для демонстрации работы
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо! Ваше сообщение отправлено (демонстрация).');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
